@@ -887,6 +887,7 @@
     width:100%; padding:9px 12px; border-radius:11px; border:1px solid var(--border-color);
     background:var(--card-solid); color:var(--text-primary); font:inherit; font-size:13px;
   }
+  .lang-search-wrap .status-line { margin:6px 2px 0; font-size:11px; }
   .feature-note { color:var(--text-muted); font-size:11px; line-height:1.5; margin-top:9px; }
   .status-line { font-size:12px; color:var(--text-secondary); margin-top:8px; min-height:18px; }
   @media(max-width:520px) {
@@ -933,7 +934,8 @@
 
   <!-- Searchable language selector -->
   <div class="lang-search-wrap">
-    <input id="languageSearch" class="lang-search" type="search" placeholder="🔎 Search languages / ভাষা খুঁজুন..." aria-label="Search languages">
+    <input id="languageSearch" class="lang-search" type="search" placeholder="🔎 Search languages / ভাষা খুঁজুন..." aria-label="Search languages" autocomplete="off">
+    <div id="languageSearchStatus" class="status-line" aria-live="polite">Search by English name, বাংলা নাম or language code, then choose From / To.</div>
   </div>
 
   <!-- Language Selection Bar -->
@@ -1133,7 +1135,7 @@
       <div class="footer-tagline">Breaking Language Barriers Worldwide</div>
       <div class="dev-badge">✨ <span class="grad-name">DEVELOPED BY N4YEEM</span></div>
       <div class="footer-sub">A Project Made with Passion &amp; Innovation</div>
-      <div class="feature-note">Translation, dictionary, OCR and PDF tools may require internet access to load their services. Translation still uses a public, unofficial endpoint and may occasionally be unavailable. AI-powered translation is not included without a secure translation API.</div>
+      <div class="feature-note">Translation, dictionary, OCR and PDF tools require internet access for their online services. Translation uses a public, unofficial endpoint and may occasionally be unavailable. Scanned PDF OCR is limited to the first 5 pages per file. AI-powered translation is not included.</div>
       <div class="footer-copy">© 2026 N4YEEM. All Rights Reserved.</div>
     </div>
   </footer>
@@ -1246,9 +1248,16 @@
   let currentFontSize = 18;
   let activeTab = "recent";
   let debounceTimer = null;
+  function safeStorageGet(key, fallback = null) {
+    try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+  }
+  function safeStorageSet(key, value) {
+    try { localStorage.setItem(key, value); return true; }
+    catch { showToast("ব্রাউজারের স্টোরেজে সংরক্ষণ করা যায়নি"); return false; }
+  }
   function readStoredList(key) {
     try {
-      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      const value = JSON.parse(safeStorageGet(key, "[]") || "[]");
       return Array.isArray(value) ? value.filter(item => item && typeof item === "object") : [];
     } catch { return []; }
   }
@@ -1266,7 +1275,7 @@
   }
 
   // Theme Initialization
-  const savedTheme = localStorage.getItem("gtp_theme") || "light";
+  const savedTheme = safeStorageGet("gtp_theme", "light") || "light";
   if (savedTheme === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
     themeToggleBtn.textContent = "☀️";
@@ -1277,11 +1286,11 @@
     if (isDark) {
       document.documentElement.removeAttribute("data-theme");
       themeToggleBtn.textContent = "🌙";
-      localStorage.setItem("gtp_theme", "light");
+      safeStorageSet("gtp_theme", "light");
     } else {
       document.documentElement.setAttribute("data-theme", "dark");
       themeToggleBtn.textContent = "☀️";
-      localStorage.setItem("gtp_theme", "dark");
+      safeStorageSet("gtp_theme", "dark");
     }
     initDustParticles();
   });
@@ -1343,6 +1352,10 @@
   }
 
   sourceTextEl.addEventListener("input", () => {
+    cancelPendingTranslation();
+    currentTranslation = "";
+    currentTranslit = "";
+    updateSaveButtonState();
     updateCharCount();
     clearTimeout(debounceTimer);
     if (!sourceTextEl.value.trim()) {
@@ -1354,7 +1367,15 @@
     }
   });
 
+  function cancelPendingTranslation() {
+    translationRequestId++;
+    if (activeTranslationController) {
+      activeTranslationController.abort();
+      activeTranslationController = null;
+    }
+  }
   function resetOutput() {
+    cancelPendingTranslation();
     currentTranslation = "";
     currentTranslit = "";
     translatedOutputEl.textContent = "অনুবাদ এখানে দেখা যাবে।";
@@ -1377,7 +1398,16 @@
     const tl = targetLangEl.value;
     const requestId = ++translationRequestId;
     if (activeTranslationController) activeTranslationController.abort();
-    activeTranslationController = new AbortController();
+    const controller = new AbortController();
+    activeTranslationController = controller;
+    let translationTimedOut = false;
+    const translationTimeout = setTimeout(() => {
+      translationTimedOut = true;
+      controller.abort();
+    }, 20000);
+    currentTranslation = "";
+    currentTranslit = "";
+    updateSaveButtonState();
 
     translatedOutputEl.classList.remove("placeholder");
     translatedOutputEl.innerHTML = `<div class="loading-dots">Translating <span></span><span></span><span></span></div>`;
@@ -1385,8 +1415,12 @@
 
     try {
       const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
-      const res = await fetch(url, { signal: activeTranslationController.signal });
-      if (!res.ok) throw new Error(`Translation service returned ${res.status}`);
+      const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+      if (!res.ok) {
+        const statusError = new Error(`Translation service returned ${res.status}`);
+        statusError.httpStatus = res.status;
+        throw statusError;
+      }
       const data = await res.json();
       if (requestId !== translationRequestId) return;
 
@@ -1432,11 +1466,18 @@
         if (activeTab === "recent") renderHistory();
       }
     } catch (err) {
-      if (err && err.name === "AbortError") return;
       if (requestId !== translationRequestId) return;
-      translatedOutputEl.textContent = "অনুবাদ করা যায়নি। ইন্টারনেট সংযোগ বা অনুবাদ সেবার অবস্থা পরীক্ষা করে আবার চেষ্টা করুন।";
-      showToast("অনুবাদ ব্যর্থ হয়েছে");
+      if (err && err.name === "AbortError" && !translationTimedOut) return;
+      currentTranslation = "";
+      currentTranslit = "";
+      translatedOutputEl.textContent = translationTimedOut
+        ? "অনুবাদে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+        : "অনুবাদ করা যায়নি। ইন্টারনেট সংযোগ বা অনুবাদ সেবার অবস্থা পরীক্ষা করে আবার চেষ্টা করুন।";
+      translitOutputEl.style.display = "none";
+      updateSaveButtonState();
+      showToast(translationTimedOut ? "অনুবাদের সময় শেষ হয়েছে" : "অনুবাদ ব্যর্থ হয়েছে");
     } finally {
+      clearTimeout(translationTimeout);
       if (requestId === translationRequestId) activeTranslationController = null;
     }
   }
@@ -1542,8 +1583,9 @@
       recognition.stop();
     } else {
       const srcCode = sourceLangEl.value === "auto" ? "bn-BD" : (SPEECH_LOCALES[sourceLangEl.value] || "en-US");
+      if (sourceLangEl.value === "auto") showToast("ভয়েস ইনপুটে বাংলা ধরা হবে; অন্য ভাষার জন্য ভাষা নির্বাচন করুন");
       recognition.lang = srcCode;
-      recognition.start();
+      try { recognition.start(); } catch { showToast("ভয়েস ইনপুট শুরু করা যায়নি; আবার চেষ্টা করুন"); }
     }
   });
 
@@ -1562,8 +1604,13 @@
         });
       } catch {}
     } else {
-      await navigator.clipboard.writeText(currentTranslation);
-      showToast("শেয়ার অপশন না থাকায় কপি করা হয়েছে");
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(currentTranslation);
+        showToast("শেয়ার অপশন না থাকায় কপি করা হয়েছে");
+      } catch {
+        showToast("শেয়ার বা কপি করা সম্ভব হয়নি");
+      }
     }
   });
 
@@ -1588,7 +1635,7 @@
     const idx = savedItems.findIndex(item => item.dst === currentTranslation && item.src === src);
     if (idx > -1) {
       savedItems.splice(idx, 1);
-      localStorage.setItem("gtp_saved", JSON.stringify(savedItems));
+      safeStorageSet("gtp_saved", JSON.stringify(savedItems));
       showToast("সেভ তালিকা থেকে সরানো হয়েছে");
     } else {
       addHistoryItem(savedItems, "gtp_saved", {
@@ -1610,7 +1657,7 @@
     if (filtered.length > 25) filtered.pop();
     if (key === "gtp_recent") recentItems = filtered;
     else savedItems = filtered;
-    localStorage.setItem(key, JSON.stringify(filtered));
+    safeStorageSet(key, JSON.stringify(filtered));
   }
 
   // History Tabs & Rendering
@@ -1631,11 +1678,11 @@
   clearHistoryBtn.addEventListener("click", () => {
     if (activeTab === "recent") {
       recentItems = [];
-      localStorage.setItem("gtp_recent", "[]");
+      safeStorageSet("gtp_recent", "[]");
       showToast("রিসেন্ট হিস্ট্রি মুছে ফেলা হয়েছে");
     } else {
       savedItems = [];
-      localStorage.setItem("gtp_saved", "[]");
+      safeStorageSet("gtp_saved", "[]");
       updateSaveButtonState();
       showToast("সেভ করা অনুবাদ মুছে ফেলা হয়েছে");
     }
@@ -1665,8 +1712,17 @@
         </div>
       `;
       div.addEventListener("click", () => {
+        cancelPendingTranslation();
         sourceTextEl.value = item.src;
         currentTranslation = item.dst;
+        currentTranslit = "";
+        const sourceCode = Object.keys(LANG_NAMES).find(code => LANG_NAMES[code] === item.from);
+        const targetCode = Object.keys(LANG_NAMES).find(code => LANG_NAMES[code] === item.to);
+        if (sourceCode && Array.from(sourceLangEl.options).some(option => option.value === sourceCode)) sourceLangEl.value = sourceCode;
+        if (targetCode && Array.from(targetLangEl.options).some(option => option.value === targetCode)) targetLangEl.value = targetCode;
+        targetLangBadge.textContent = LANG_NAMES[targetLangEl.value] || targetLangEl.value;
+        translitOutputEl.style.display = "none";
+        detectedBadge.style.display = "none";
         translatedOutputEl.classList.remove("placeholder");
         translatedOutputEl.textContent = item.dst;
         updateCharCount();
@@ -1686,16 +1742,66 @@
   }
 
 
-  // Searchable language list
+  // Searchable language list. Rebuild native select options instead of hiding
+  // individual options, because hidden <option> support is inconsistent on mobile.
   const languageSearchEl = document.getElementById("languageSearch");
-  languageSearchEl.addEventListener("input", () => {
-    const query = languageSearchEl.value.trim().toLowerCase();
-    [sourceLangEl, targetLangEl].forEach(select => {
-      Array.from(select.options).forEach(option => {
-        option.hidden = !!query && !option.textContent.toLowerCase().includes(query);
+  const LANGUAGE_LOCAL_NAMES = {
+    "auto": "স্বয়ংক্রিয় ভাষা ভাষা শনাক্ত করুন", "af": "আফ্রিকান্স", "ar": "আরবি",
+    "bn": "বাংলা", "zh-CN": "চীনা সরলীকৃত", "zh-TW": "চীনা প্রথাগত",
+    "en": "ইংরেজি", "fr": "ফরাসি", "de": "জার্মান", "hi": "হিন্দি",
+    "ja": "জাপানি", "ko": "কোরিয়ান", "pt": "পর্তুগিজ", "ru": "রুশ",
+    "es": "স্প্যানিশ", "ur": "উর্দু", "it": "ইতালীয়", "tr": "তুর্কি",
+    "th": "থাই", "fa": "ফার্সি", "ms": "মালয়", "id": "ইন্দোনেশীয়",
+    "vi": "ভিয়েতনামি", "ne": "নেপালি", "ta": "তামিল", "te": "তেলুগু",
+    "pa": "পাঞ্জাবি", "gu": "গুজরাটি", "el": "গ্রিক", "nl": "ডাচ",
+    "sv": "সুইডিশ", "pl": "পোলিশ", "uk": "ইউক্রেনীয়", "he": "হিব্রু"
+  };
+  const languageSearchStatusEl = document.getElementById("languageSearchStatus");
+  function filterLanguageMenus() {
+    const query = languageSearchEl.value.trim().toLocaleLowerCase();
+    let sourceMatches = 0;
+    let targetMatches = 0;
+    [sourceLangEl, targetLangEl].forEach((select, index) => {
+      const previousValue = select.value || (index === 0 ? "auto" : "bn");
+      const matches = Object.entries(LANG_NAMES).filter(([code, name]) => {
+        if (index === 1 && code === "auto") return false;
+        const searchable = `${name} ${code} ${LANGUAGE_LOCAL_NAMES[code] || ""}`.toLocaleLowerCase();
+        return !query || searchable.includes(query);
       });
+      if (index === 0) sourceMatches = matches.length;
+      else targetMatches = matches.length;
+
+      // Keep the currently selected language visible while showing search matches.
+      // This prevents typing in the shared search box from silently changing either language.
+      const currentName = LANG_NAMES[previousValue];
+      const currentIsMatch = matches.some(([code]) => code === previousValue);
+      const visibleOptions = (!currentIsMatch && currentName)
+        ? [[previousValue, `✓ Current: ${currentName}`], ...matches]
+        : matches;
+      select.replaceChildren();
+      if (!visibleOptions.length) {
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = "কোনো ভাষা পাওয়া যায়নি / No languages found";
+        empty.disabled = true;
+        empty.selected = true;
+        select.appendChild(empty);
+        return;
+      }
+      visibleOptions.forEach(([code, name]) => {
+        const option = document.createElement("option");
+        option.value = code;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+      select.value = previousValue;
     });
-  });
+    const total = Math.max(sourceMatches, targetMatches);
+    languageSearchStatusEl.textContent = query
+      ? `${total} matching language(s). Current selections are preserved; choose a result in From or To.`
+      : "Search by English name, বাংলা নাম or language code, then choose From / To.";
+  }
+  languageSearchEl.addEventListener("input", filterLanguageMenus);
 
   // Dictionary lookup (English dictionary API)
   const dictionaryInput = document.getElementById("dictionaryInput");
@@ -1712,7 +1818,7 @@
     dictionaryBtn.textContent = "Searching…";
     dictionaryResult.textContent = "Looking up the word…";
     try {
-      const response = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word));
+      const response = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word), { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined });
       if (!response.ok) throw new Error("Word not found");
       const data = await response.json();
       const entry = data[0];
@@ -1783,7 +1889,7 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     backupStatus.textContent = "Backup file exported.";
     showToast("ব্যাকআপ ডাউনলোড হয়েছে");
   });
@@ -1801,8 +1907,8 @@
       ).slice(0, 100);
       recentItems = valid(backup.recent);
       savedItems = valid(backup.saved);
-      localStorage.setItem("gtp_recent", JSON.stringify(recentItems));
-      localStorage.setItem("gtp_saved", JSON.stringify(savedItems));
+      safeStorageSet("gtp_recent", JSON.stringify(recentItems));
+      safeStorageSet("gtp_saved", JSON.stringify(savedItems));
       renderHistory();
       updateSaveButtonState();
       backupStatus.textContent = "Backup restored successfully.";
@@ -1835,10 +1941,17 @@
         script.src = src; script.async = true; script.dataset.proLoader = src;
         document.head.appendChild(script);
       }
-      const timer = setTimeout(() => reject(new Error('Library loading timed out. Check your internet connection and try again.')), 30000);
+      if (script && script.dataset.proLoaded === 'true' && test()) return resolve();
+      const timer = setTimeout(() => {
+        script.remove();
+        reject(new Error('Library loading timed out. Check your internet connection and try again.'));
+      }, 30000);
       script.addEventListener('load', () => {
         clearTimeout(timer);
-        if (!test()) return reject(new Error('The library loaded but could not be initialized.'));
+        if (!test()) {
+          script.remove();
+          return reject(new Error('The library loaded but could not be initialized. Please retry.'));
+        }
         script.dataset.proLoaded = 'true'; resolve();
       }, {once:true});
       script.addEventListener('error', () => {
@@ -1885,26 +1998,80 @@
     if (!file) return showToast('Please choose a PDF first.');
     if (file.size > 15 * 1024 * 1024) return showToast('PDF must be smaller than 15 MB.');
     const btn = document.getElementById('pdfBtn'); btn.disabled = true;
+    let pdf;
+    let ocrWorker;
     try {
       setFileStatus('Loading PDF reader…', 5);
       await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', () => !!window.pdfjsLib);
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       const bytes = await file.arrayBuffer();
-      const pdf = await window.pdfjsLib.getDocument({data:bytes, isEvalSupported:false, useWorkerFetch:false}).promise;
-      const maxPages = Math.min(pdf.numPages, 20); let extracted = '';
+      if (new TextDecoder().decode(bytes.slice(0, 5)) !== '%PDF-') throw new Error('This file does not appear to be a valid PDF.');
+      pdf = await window.pdfjsLib.getDocument({data:bytes, isEvalSupported:false, useWorkerFetch:false}).promise;
+      const maxPages = Math.min(pdf.numPages, 20);
+      let extracted = '';
+      let pagesRead = 0;
       for (let pageNo=1; pageNo<=maxPages; pageNo++) {
-        const page = await pdf.getPage(pageNo); const content = await page.getTextContent();
+        const page = await pdf.getPage(pageNo);
+        const content = await page.getTextContent();
+        pagesRead = pageNo;
         extracted += content.items.map(item => item.str).join(' ') + '\n\n';
-        setFileStatus('Reading PDF page ' + pageNo + ' of ' + maxPages + '…', Math.round(pageNo/maxPages*95));
+        setFileStatus('Reading PDF text: page ' + pageNo + ' of ' + maxPages + '…', Math.round(pageNo/maxPages*55));
         if (extracted.length >= 20000) break;
       }
       extracted = extracted.trim();
-      if (!extracted) throw new Error('This PDF has no selectable text. It is probably scanned; save its page as an image and use Image OCR.');
-      sourceTextEl.value = extracted.slice(0,5000); updateCharCount(); resetOutput();
-      setFileStatus('Extracted text from ' + maxPages + ' page(s). ' + (extracted.length > 5000 ? 'Only the first 5,000 characters were placed in the translator.' : 'Ready to translate.'),100);
-      sourceTextEl.scrollIntoView({behavior:'smooth',block:'center'}); showToast('PDF text extracted.');
-    } catch(e) { setFileStatus(e.message || 'PDF extraction failed.',0); }
-    finally { btn.disabled = false; }
+
+      // Scanned PDFs contain page images rather than selectable text. If no text
+      // was found, OCR a small, bounded number of pages in the browser.
+      if (!extracted) {
+        setFileStatus('No selectable text found. Starting OCR for up to 5 scanned pages…', 58);
+        await loadExternalScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js', () => !!(window.Tesseract && window.Tesseract.createWorker));
+        const lang = document.getElementById('ocrLang').value;
+        ocrWorker = await window.Tesseract.createWorker(lang, 1, {
+          logger: m => {
+            const pct = m.progress ? Math.round(m.progress * 100) : 0;
+            setFileStatus('Scanned PDF OCR: ' + (m.status || 'processing') + (pct ? ' — ' + pct + '%' : ''), 60 + Math.round(pct * 0.35));
+          },
+          workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js',
+          corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5',
+          langPath: 'https://tessdata.projectnaptha.com/4.0.0'
+        });
+        const ocrPages = Math.min(pdf.numPages, 5);
+        for (let pageNo=1; pageNo<=ocrPages; pageNo++) {
+          const page = await pdf.getPage(pageNo);
+          const baseViewport = page.getViewport({scale:1});
+          const scale = Math.min(2, 2400 / Math.max(baseViewport.width, baseViewport.height));
+          const viewport = page.getViewport({scale:Math.max(1, scale)});
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          const context = canvas.getContext('2d', {willReadFrequently:true});
+          if (!context) throw new Error('Could not prepare a PDF page for OCR.');
+          await page.render({canvasContext:context, viewport}).promise;
+          const result = await ocrWorker.recognize(canvas);
+          extracted += (result.data.text || '').trim() + '\n\n';
+          pagesRead = pageNo;
+          canvas.width = 1; canvas.height = 1;
+          setFileStatus('Scanned PDF OCR: page ' + pageNo + ' of ' + ocrPages + '…', 60 + Math.round(pageNo/ocrPages*38));
+          if (extracted.length >= 20000) break;
+        }
+        extracted = extracted.trim();
+        if (!extracted) throw new Error('No readable text found in the scanned PDF. Try a clearer document or use Image OCR.');
+      }
+
+      sourceTextEl.value = extracted.slice(0,5000);
+      updateCharCount();
+      resetOutput();
+      const extra = extracted.length > 5000 ? ' Only the first 5,000 characters were placed in the translator.' : ' Ready to translate.';
+      setFileStatus('Extracted text from ' + pagesRead + ' page(s).' + extra, 100);
+      sourceTextEl.scrollIntoView({behavior:'smooth',block:'center'});
+      showToast('PDF text extracted.');
+    } catch(e) {
+      setFileStatus(e.message || 'PDF extraction failed.',0);
+    } finally {
+      if (ocrWorker) { try { await ocrWorker.terminate(); } catch (_) {} }
+      if (pdf) { try { await pdf.destroy(); } catch (_) {} }
+      btn.disabled = false;
+    }
   });
 
   // Small built-in vocabulary pack; daily word rotates by calendar day.
@@ -1957,7 +2124,7 @@
       ? ["rgba(96, 165, 250, 0.9)", "rgba(192, 132, 252, 0.85)", "rgba(56, 189, 248, 0.85)", "rgba(255, 255, 255, 0.65)"]
       : ["rgba(37, 99, 235, 0.65)", "rgba(124, 58, 237, 0.6)", "rgba(14, 165, 233, 0.65)", "rgba(99, 102, 241, 0.55)"];
 
-    const particleCount = 34;
+    const particleCount = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 34;
     for (let i = 0; i < particleCount; i++) {
       const p = document.createElement("span");
       p.className = "dust-particle";
