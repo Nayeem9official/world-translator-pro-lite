@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<meta name="description" content="Global Translator Pro MAX — translate, learn and explore languages.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Global Translator Pro MAX — Language Super App</title>
 <style>
   :root {
@@ -822,6 +827,16 @@
     font-weight: 500;
   }
 
+  .install-btn {
+    border: 1px solid var(--border-color);
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff; border-radius: 12px; padding: 9px 12px;
+    font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+    box-shadow: var(--shadow-sm); white-space: nowrap;
+  }
+  .install-btn:active { transform: translateY(1px); }
+  @media(max-width:420px) { .install-btn { padding: 8px 9px; font-size: 11px; } }
+
   /* Toast Notification */
   .toast {
     position: fixed;
@@ -929,6 +944,7 @@
       <button class="icon-btn" id="fontDownBtn" title="Decrease Font Size" aria-label="Decrease Font Size">A-</button>
       <button class="icon-btn" id="fontUpBtn" title="Increase Font Size" aria-label="Increase Font Size">A+</button>
       <button class="icon-btn" id="themeToggleBtn" title="Switch Theme" aria-label="Switch Theme">🌙</button>
+      <button class="install-btn" id="installAppBtn" type="button" aria-label="Install Global Translator Pro MAX">⬇ Install</button>
     </div>
   </header>
 
@@ -1141,7 +1157,7 @@
   </footer>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
   const LANG_NAMES = {
@@ -1517,7 +1533,7 @@
     }
     try {
       await navigator.clipboard.writeText(currentTranslation);
-      showToast("অনুবাদ কপি করা হয়েছে!");
+      showToast("Copied!");
     } catch {
       showToast("কপি করা সম্ভব হয়নি");
     }
@@ -2149,6 +2165,44 @@
 
       dustLayer.appendChild(p);
     }
+  }
+
+  // PWA install experience
+  let deferredInstallPrompt = null;
+  const installAppBtn = document.getElementById("installAppBtn");
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone) installAppBtn.hidden = true;
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installAppBtn.hidden = false;
+  });
+
+  installAppBtn.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      showToast(choice && choice.outcome === "accepted" ? "App installed!" : "Installation cancelled");
+      deferredInstallPrompt = null;
+      installAppBtn.hidden = true;
+      return;
+    }
+    showToast("Install: open browser menu and choose Add to Home Screen");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    installAppBtn.hidden = true;
+    showToast("Global Translator Pro MAX installed!");
+  });
+
+  // Register the service worker only on HTTPS or localhost.
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" })
+        .then(() => console.info("PWA service worker registered"))
+        .catch((error) => console.warn("PWA service worker registration failed:", error));
+    });
   }
 
   // Initialize
