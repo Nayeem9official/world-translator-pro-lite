@@ -2205,9 +2205,40 @@
     });
   }
 
+  // Receive shared text from other apps through the installed PWA Share Target.
+  // Supported payload fields: title, text and url (GET query parameters).
+  function handleIncomingShare() {
+    const incomingUrl = new URL(window.location.href);
+    const sharedText = (incomingUrl.searchParams.get("text") || "").trim();
+    const sharedTitle = (incomingUrl.searchParams.get("title") || "").trim();
+    const sharedLink = (incomingUrl.searchParams.get("url") || "").trim();
+    const content = sharedText || sharedTitle || sharedLink;
+    if (!content) return;
+
+    // Prefer the selected/shared text. If only a URL was shared, place that URL in the editor.
+    sourceTextEl.value = content.slice(0, 5000);
+    updateCharCount();
+    resetOutput();
+    sourceTextEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    sourceTextEl.focus({ preventScroll: true });
+
+    // Remove share parameters so refreshing the app does not submit the same text again.
+    incomingUrl.searchParams.delete("title");
+    incomingUrl.searchParams.delete("text");
+    incomingUrl.searchParams.delete("url");
+    const cleanUrl = incomingUrl.pathname + (incomingUrl.search ? incomingUrl.search : "") + incomingUrl.hash;
+    window.history.replaceState({}, document.title, cleanUrl);
+
+    showToast("অন্য অ্যাপ থেকে লেখা পাওয়া গেছে — অনুবাদ শুরু হচ্ছে");
+    if (sourceTextEl.value.trim()) {
+      setTimeout(() => performTranslation(false), 120);
+    }
+  }
+
   // Initialize
   renderHistory();
   initDustParticles();
+  handleIncomingShare();
 </script>
 </body>
 </html>
