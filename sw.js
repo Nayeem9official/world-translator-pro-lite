@@ -1,4 +1,4 @@
-const CACHE_NAME = "global-translator-pro-max-v2";
+const CACHE_NAME = "global-translator-pro-max-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
