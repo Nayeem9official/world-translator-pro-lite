@@ -6,7 +6,13 @@
 
 **Live Demo:** https://world-translator-pro-lite.netlify.app/ *(Update link if hosted on a new URL)*
 
----
+## 📸 Screenshots
+
+<p align="center">
+  <img width="250" src="https://github.com/user-attachments/assets/32aa0ec7-d5a2-4e63-a0f5-c5a28ca4ef60" alt="Intro Animation" />
+  <img width="250" src="https://github.com/user-attachments/assets/52a1a8a3-5272-458f-9247-8231228d59ef" alt="Dark Mode" />
+  <img width="250" src="https://github.com/user-attachments/assets/ce752a5a-56ca-452b-bdef-6a79aebcf05f" alt="Light Mode" />
+</p>
 
 ## ✨ Key Features
 
