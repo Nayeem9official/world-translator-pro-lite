@@ -1,4 +1,4 @@
-const CACHE_NAME = "global-translator-pro-max-v4";
+const CACHE_NAME = "global-translator-pro-max-v5";
 const APP_SHELL = [
   "./index.html",
   "./manifest.webmanifest",
