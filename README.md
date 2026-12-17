@@ -4,7 +4,9 @@
 
 **Global Translator Pro MAX** is an all-in-one, browser-based language companion designed to break language barriers worldwide. Built with a focus on speed, privacy, and usability, it combines multi-language translation, OCR, PDF text extraction, a smart dictionary, and an offline vocabulary builder into a single lightweight web application.
 
-**Live Demo:** https://world-translator-pro-lite.netlify.app/ *(https://github.com/Nayeem9official/world-translator-pro-lite)*
+**Live Demo:** 
+* 🌐 **Netlify:** https://world-translator-pro-lite.netlify.app/
+* 🚀 **GitHub Pages:**  https://nayeem9official.github.io/world-translator-pro-lite/
 
 ## 📸 Screenshots
 
