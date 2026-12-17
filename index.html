@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="83oMIf-6Tr44V_KTjlyzlm5fmtrTyIG3rHX9-qxvwYU" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2563eb">
 <meta name="description" content="Global Translator Pro MAX — translate, learn and explore languages.">
+<meta property="og:title" content="Global Translator Pro MAX — Language Super App">
+<meta property="og:description" content="Translate, learn and explore 100+ languages with OCR, PDF extraction, dictionary, and offline learning.">
+<meta property="og:image" content="./icons/icon-512.png">
+<meta property="og:url" content="https://world-translator-pro-lite.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -33,9 +38,10 @@
     --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
     --shadow-md: 0 12px 32px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
     --shadow-lg: 0 20px 45px -10px rgba(37, 99, 235, 0.14);
-    --dust-color-1: rgba(37, 99, 235, 0.55);
-    --dust-color-2: rgba(124, 58, 237, 0.5);
-    --dust-color-3: rgba(14, 165, 233, 0.6);
+    --dust-color-1: rgba(37, 99, 235, 0.75);
+    --dust-color-2: rgba(124, 58, 237, 0.7);
+    --dust-color-3: rgba(14, 165, 233, 0.8);
+    --dust-color-4: rgba(255, 255, 255, 0.95);
     --footer-bg: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(241,245,249,0.95) 100%);
   }
 
@@ -61,9 +67,10 @@
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 14px 36px -6px rgba(0, 0, 0, 0.55);
     --shadow-lg: 0 22px 50px -10px rgba(59, 130, 246, 0.22);
-    --dust-color-1: rgba(96, 165, 250, 0.85);
-    --dust-color-2: rgba(167, 139, 250, 0.85);
-    --dust-color-3: rgba(56, 189, 248, 0.8);
+    --dust-color-1: rgba(96, 165, 250, 0.95);
+    --dust-color-2: rgba(167, 139, 250, 0.95);
+    --dust-color-3: rgba(56, 189, 248, 0.9);
+    --dust-color-4: rgba(255, 255, 255, 0.85);
     --footer-bg: linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(11, 17, 32, 0.98) 100%);
   }
 
@@ -131,6 +138,7 @@
     box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
     position: relative;
     overflow: hidden;
+    flex-shrink: 0;
   }
 
   .brand-logo::after {
@@ -150,12 +158,13 @@
   }
 
   .brand-info h1 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
     letter-spacing: -0.3px;
     display: flex;
     align-items: center;
     gap: 7px;
+    flex-wrap: wrap;
   }
 
   .pro-pill {
@@ -178,12 +187,14 @@
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .icon-btn {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 12px;
     border: 1px solid var(--border-color);
     background: var(--card-solid);
@@ -192,7 +203,8 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 17px;
+    font-size: 15px;
+    font-weight: 700;
     transition: all 0.2s ease;
   }
 
@@ -221,6 +233,7 @@
     display: flex;
     flex-direction: column;
     padding: 4px 10px;
+    min-width: 0;
   }
 
   .lang-label {
@@ -242,6 +255,7 @@
     cursor: pointer;
     outline: none;
     padding: 2px 0;
+    text-overflow: ellipsis;
   }
 
   .lang-select option {
@@ -387,6 +401,8 @@
     border-top: 1px solid var(--border-color);
     font-size: 12px;
     color: var(--text-muted);
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .toggle-wrap {
@@ -419,6 +435,7 @@
     padding: 13px 16px;
     font-size: 14px;
     font-weight: 700;
+    font-family: inherit;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -517,6 +534,7 @@
     padding: 9px 6px;
     font-size: 12.5px;
     font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -597,6 +615,7 @@
     color: var(--text-secondary);
     font-size: 13px;
     font-weight: 700;
+    font-family: inherit;
     padding: 7px 14px;
     border-radius: 9px;
     cursor: pointer;
@@ -615,6 +634,7 @@
     color: var(--text-secondary);
     font-size: 12px;
     font-weight: 600;
+    font-family: inherit;
     padding: 6px 12px;
     border-radius: 10px;
     cursor: pointer;
@@ -684,13 +704,13 @@
   }
 
   /* =========================================================
-     PREMIUM BOXED FOOTER WITH RISING DISSOLVING DUST ANIMATION
+     PREMIUM BOXED FOOTER WITH MULTI-LAYER RISING SPARKLE DUST
      ========================================================= */
   .footer-box {
     position: relative;
     overflow: hidden;
     margin-top: 6px;
-    padding: 32px 20px 28px;
+    padding: 36px 20px 30px;
     border-radius: 24px;
     background: var(--footer-bg);
     border: 1px solid var(--border-color);
@@ -699,27 +719,25 @@
     isolation: isolate;
   }
 
-  /* Subtle top luminous accent border */
   .footer-box::before {
     content: "";
     position: absolute;
     top: 0;
-    left: 15%;
-    right: 15%;
+    left: 12%;
+    right: 12%;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent);
-    opacity: 0.85;
+    opacity: 0.9;
   }
 
-  /* Ambient bottom glow where dust originates */
   .footer-box::after {
     content: "";
     position: absolute;
-    bottom: -35px;
+    bottom: -40px;
     left: 50%;
     transform: translateX(-50%);
-    width: 75%;
-    height: 75px;
+    width: 82%;
+    height: 90px;
     background: radial-gradient(ellipse at center, var(--primary-glow) 0%, transparent 72%);
     pointer-events: none;
     z-index: 0;
@@ -735,31 +753,66 @@
 
   .dust-particle {
     position: absolute;
-    bottom: -10px;
+    bottom: -14px;
     border-radius: 50%;
     opacity: 0;
     will-change: transform, opacity, filter;
     animation: riseAndDissolve linear infinite;
   }
 
+  /* Ambient rising aura & sparkle particles */
   @keyframes riseAndDissolve {
     0% {
-      transform: translate3d(0, 0, 0) scale(0.5);
+      transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
       opacity: 0;
       filter: blur(0px);
     }
-    18% {
-      opacity: 0.95;
-      transform: translate3d(var(--drift-x-mid), -35px, 0) scale(1);
+    15% {
+      opacity: var(--peak-opacity, 0.95);
+      transform: translate3d(calc(var(--drift-x-mid) * 0.5), -32px, 0) scale(1.05) rotate(45deg);
     }
-    65% {
-      opacity: 0.55;
-      filter: blur(0.6px);
+    45% {
+      transform: translate3d(var(--drift-x-mid), -82px, 0) scale(0.9) rotate(110deg);
+      opacity: calc(var(--peak-opacity, 0.95) * 0.85);
+    }
+    75% {
+      transform: translate3d(calc(var(--drift-x-end) * 0.8), -135px, 0) scale(0.55) rotate(180deg);
+      opacity: calc(var(--peak-opacity, 0.95) * 0.45);
+      filter: blur(1px);
     }
     100% {
-      transform: translate3d(var(--drift-x-end), -175px, 0) scale(0.15);
+      transform: translate3d(var(--drift-x-end), -195px, 0) scale(0.1) rotate(240deg);
       opacity: 0;
-      filter: blur(2.2px);
+      filter: blur(2.8px);
+    }
+  }
+
+  .dust-particle.sparkle {
+    border-radius: 2px;
+    animation-name: riseAndTwinkle;
+  }
+
+  @keyframes riseAndTwinkle {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.2) rotate(0deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+      transform: translate3d(calc(var(--drift-x-mid) * 0.4), -38px, 0) scale(1.15) rotate(90deg);
+    }
+    50% {
+      opacity: 0.75;
+      transform: translate3d(var(--drift-x-mid), -90px, 0) scale(0.85) rotate(180deg);
+    }
+    85% {
+      opacity: 0.25;
+      transform: translate3d(calc(var(--drift-x-end) * 0.9), -150px, 0) scale(0.4) rotate(270deg);
+    }
+    100% {
+      transform: translate3d(var(--drift-x-end), -210px, 0) scale(0.05) rotate(360deg);
+      opacity: 0;
+      filter: blur(2px);
     }
   }
 
@@ -831,12 +884,11 @@
   .install-btn {
     border: 1px solid var(--border-color);
     background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: #fff; border-radius: 12px; padding: 9px 12px;
+    color: #fff; border-radius: 12px; padding: 8px 11px;
     font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
     box-shadow: var(--shadow-sm); white-space: nowrap;
   }
   .install-btn:active { transform: translateY(1px); }
-  @media(max-width:420px) { .install-btn { padding: 8px 9px; font-size: 11px; } }
 
   /* Toast Notification */
   .toast {
@@ -855,6 +907,8 @@
     pointer-events: none;
     transition: all 0.25s ease;
     z-index: 999;
+    max-width: 90vw;
+    text-align: center;
   }
 
   [data-theme="dark"] .toast {
@@ -898,10 +952,11 @@
     padding:8px 11px; border-radius:10px; font-size:12px; font-weight:600; font-family:inherit; cursor:pointer;
   }
   .utility-btn:hover { border-color:var(--primary); color:var(--primary); }
-  .lang-search-wrap { padding:0 2px 10px; }
+  .lang-search-wrap { padding:0 2px 4px; }
   .lang-search {
-    width:100%; padding:9px 12px; border-radius:11px; border:1px solid var(--border-color);
-    background:var(--card-solid); color:var(--text-primary); font:inherit; font-size:13px;
+    width:100%; padding:10px 13px; border-radius:13px; border:1px solid var(--border-color);
+    background:var(--card-bg); color:var(--text-primary); font:inherit; font-size:13.5px;
+    box-shadow: var(--shadow-sm);
   }
   .lang-search-wrap .status-line { margin:6px 2px 0; font-size:11px; }
   .feature-note { color:var(--text-muted); font-size:11px; line-height:1.5; margin-top:9px; }
@@ -910,8 +965,9 @@
     .tool-input-row { flex-direction:column; }
     .tool-input-row .btn-main { width:100%; }
     .utility-row > * { flex:1 1 auto; }
+    .action-strip { grid-template-columns: 1fr 1fr; }
+    .action-strip .btn-translate { grid-column: 1 / -1; }
   }
-
 
   .pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .file-drop{border:1.5px dashed var(--border-color);border-radius:14px;padding:14px;background:var(--surface-subtle);display:flex;flex-direction:column;gap:9px}
@@ -922,12 +978,10 @@
   .learning-meaning{font-size:17px;font-weight:700}
   .learning-example{font-size:13px;color:var(--text-secondary);margin-top:5px}
   .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-  .quiz-option{border:1px solid var(--border-color);border-radius:11px;padding:10px;background:var(--surface-subtle);color:var(--text-primary);font-weight:600;cursor:pointer;text-align:center}
+  .quiz-option{border:1px solid var(--border-color);border-radius:11px;padding:10px;background:var(--surface-subtle);color:var(--text-primary);font-weight:600;cursor:pointer;text-align:center;font-family:inherit}
   .quiz-option:disabled{opacity:.8;cursor:default}
   .tool-result:empty{display:none}
   @media(max-width:560px){.pro-grid{grid-template-columns:1fr}.quiz-options{grid-template-columns:1fr 1fr}}
-
-
 
   /* Animated app-opening splash screen */
   .splash-enabled .splash-screen{display:flex;}
@@ -958,8 +1012,7 @@
   @keyframes arrowGlow{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.12)}}
   @keyframes loaderSweep{from{transform:translateX(-120%)}to{transform:translateX(300%)}}
   @keyframes splashFade{to{opacity:0;visibility:hidden}}
-  @media(prefers-reduced-motion:reduce){.splash-screen *,.splash-screen::before,.splash-screen::after{animation-duration:.01ms!important;animation-iteration-count:1!important;}}
-
+  @media(prefers-reduced-motion:reduce){.splash-screen *,.splash-screen::before,.splash-screen::after,.dust-particle{animation-duration:.01ms!important;animation-iteration-count:1!important;}}
 </style>
 <script>document.documentElement.classList.add("splash-enabled");</script>
 </head>
@@ -974,7 +1027,6 @@
     <button class="splash-skip" id="skipSplashBtn" type="button">Skip</button>
   </div>
 </div>
-
 
 <div class="app-shell">
   <!-- Header -->
@@ -1004,57 +1056,14 @@
   <section class="lang-bar" aria-label="Language Selection">
     <div class="lang-group">
       <span class="lang-label">From</span>
-      <select id="sourceLang" class="lang-select" aria-label="Source Language">
-        <option value="auto" selected>Detect language</option>
-        <option value="en">English</option>
-        <option value="bn">Bengali</option>
-        <option value="ar">Arabic</option>
-        <option value="hi">Hindi</option>
-        <option value="es">Spanish</option>
-        <option value="fr">French</option>
-        <option value="de">German</option>
-        <option value="ja">Japanese</option>
-        <option value="zh-CN">Chinese</option>
-        <option value="ko">Korean</option>
-        <option value="ru">Russian</option>
-        <option value="pt">Portuguese</option>
-        <option value="it">Italian</option>
-        <option value="tr">Turkish</option>
-        <option value="th">Thai</option>
-        <option value="ur">Urdu</option>
-        <option value="id">Indonesian</option>
-        <option value="vi">Vietnamese</option>
-        <option value="fa">Persian</option>
-        <option value="ms">Malay</option>
-      </select>
+      <select id="sourceLang" class="lang-select" aria-label="Source Language"></select>
     </div>
 
     <button class="swap-btn" id="swapLangBtn" title="Swap Languages" aria-label="Swap Languages">⇄</button>
 
     <div class="lang-group">
       <span class="lang-label">To</span>
-      <select id="targetLang" class="lang-select" aria-label="Target Language">
-        <option value="en">English</option>
-        <option value="bn" selected>Bengali</option>
-        <option value="ar">Arabic</option>
-        <option value="hi">Hindi</option>
-        <option value="es">Spanish</option>
-        <option value="fr">French</option>
-        <option value="de">German</option>
-        <option value="ja">Japanese</option>
-        <option value="zh-CN">Chinese</option>
-        <option value="ko">Korean</option>
-        <option value="ru">Russian</option>
-        <option value="pt">Portuguese</option>
-        <option value="it">Italian</option>
-        <option value="tr">Turkish</option>
-        <option value="th">Thai</option>
-        <option value="ur">Urdu</option>
-        <option value="id">Indonesian</option>
-        <option value="vi">Vietnamese</option>
-        <option value="fa">Persian</option>
-        <option value="ms">Malay</option>
-      </select>
+      <select id="targetLang" class="lang-select" aria-label="Target Language"></select>
     </div>
   </section>
 
@@ -1105,10 +1114,10 @@
         </div>
 
         <div class="output-actions">
-          <button class="out-btn" id="copyBtn" type="button">📋 Copy</button>
-          <button class="out-btn" id="listenBtn" type="button">🔊 Listen</button>
-          <button class="out-btn" id="saveBtn" type="button">☆ Save</button>
-          <button class="out-btn" id="shareBtn" type="button">📤 Share</button>
+          <button class="out-btn" id="copyBtn" type="button" aria-label="Copy translation">📋 Copy</button>
+          <button class="out-btn" id="listenBtn" type="button" aria-label="Listen to translation">🔊 Listen</button>
+          <button class="out-btn" id="saveBtn" type="button" aria-label="Save translation">☆ Save</button>
+          <button class="out-btn" id="shareBtn" type="button" aria-label="Share translation">📤 Share</button>
         </div>
       </div>
     </div>
@@ -1120,7 +1129,6 @@
     <button class="btn-main btn-secondary" id="voiceBtn" type="button">🎤 Voice</button>
     <button class="btn-main btn-secondary" id="clearBtn" type="button">✕ Clear</button>
   </div>
-
 
   <!-- Dictionary -->
   <section class="tool-card" aria-label="Dictionary">
@@ -1143,7 +1151,7 @@
   <section class="tool-card" aria-label="Image and document translator">
     <div class="tool-heading"><div><h2>🖼️ Image &amp; PDF Translator</h2><div class="tool-sub">Extract text from an image or PDF, then send it to the translator</div></div><span class="pro-pill">PRO MAX</span></div>
     <div class="pro-grid">
-      <div class="file-drop"><strong>📷 Image to text (OCR)</strong><input id="ocrFile" type="file" accept="image/*"><select id="ocrLang" class="tool-input"><option value="eng">English text</option><option value="ben">বাংলা text</option><option value="eng+ben">English + বাংলা</option></select><button class="btn-main btn-translate" id="ocrBtn" type="button">Extract image text</button></div>
+      <div class="file-drop"><strong>📷 Image to text (OCR)</strong><input id="ocrFile" type="file" accept="image/*"><select id="ocrLang" class="tool-input" aria-label="OCR language"><option value="eng">English text</option><option value="ben">বাংলা text</option><option value="eng+ben">English + বাংলা</option></select><button class="btn-main btn-translate" id="ocrBtn" type="button">Extract image text</button></div>
       <div class="file-drop"><strong>📄 PDF to text</strong><input id="pdfFile" type="file" accept="application/pdf,.pdf"><div class="muted">For text-based PDFs. Scanned PDFs may need OCR first.</div><button class="btn-main btn-translate" id="pdfBtn" type="button">Extract PDF text</button></div>
     </div>
     <div class="progress-track" aria-label="Processing progress"><div class="progress-fill" id="fileProgress"></div></div>
@@ -1178,9 +1186,9 @@
   <!-- Recent & Saved Translations -->
   <section class="history-card">
     <div class="history-header">
-      <div class="tab-group">
-        <button class="tab-btn active" id="tabRecent" type="button">🕘 Recent</button>
-        <button class="tab-btn" id="tabSaved" type="button">⭐ Saved</button>
+      <div class="tab-group" role="tablist" aria-label="Translation history tabs">
+        <button class="tab-btn active" id="tabRecent" type="button" role="tab" aria-selected="true">🕘 Recent</button>
+        <button class="tab-btn" id="tabSaved" type="button" role="tab" aria-selected="false">⭐ Saved</button>
       </div>
       <button class="clear-hist-btn" id="clearHistoryBtn" type="button">Clear history</button>
     </div>
@@ -1189,7 +1197,7 @@
     </div>
   </section>
 
-  <!-- Premium Boxed Footer with Rising Dissolving Dust Animation -->
+  <!-- Premium Boxed Footer with Multi-Layer Rising Sparkle Dust Animation -->
   <footer class="footer-box" id="footerBox">
     <div class="dust-layer" id="dustLayer" aria-hidden="true"></div>
     <div class="footer-content">
@@ -1197,7 +1205,7 @@
       <div class="footer-tagline">Breaking Language Barriers Worldwide</div>
       <div class="dev-badge">✨ <span class="grad-name">DEVELOPED BY N4YEEM</span></div>
       <div class="footer-sub">A Project Made with Passion &amp; Innovation</div>
-      <div class="feature-note">Translation, dictionary, OCR and PDF tools require internet access for their online services. Translation uses a public, unofficial endpoint and may occasionally be unavailable. Scanned PDF OCR is limited to the first 5 pages per file. AI-powered translation is not included.</div>
+      <div class="feature-note">Translation, dictionary, OCR and PDF tools require internet access for their online services. Translation uses a public, unofficial endpoint with automatic fallback and may occasionally be unavailable. Scanned PDF OCR is limited to the first 5 pages per file. AI-powered translation is not included.</div>
       <div class="footer-copy">© 2026 N4YEEM. All Rights Reserved.</div>
     </div>
   </footer>
@@ -1229,27 +1237,23 @@
     "yo":"Yoruba","zu":"Zulu"
   };
 
+  const LANGUAGE_LOCAL_NAMES = {
+    "auto": "স্বয়ংক্রিয় ভাষা শনাক্ত করুন", "af": "আফ্রিকান্স", "ar": "আরবি",
+    "bn": "বাংলা", "zh-CN": "চীনা সরলীকৃত", "zh-TW": "চীনা প্রথাগত",
+    "en": "ইংরেজি", "fr": "ফরাসি", "de": "জার্মান", "hi": "হিন্দি",
+    "ja": "জাপানি", "ko": "কোরিয়ান", "pt": "পর্তুগিজ", "ru": "রুশ",
+    "es": "স্প্যানিশ", "ur": "উর্দু", "it": "ইতালীয়", "tr": "তুর্কি",
+    "th": "থাই", "fa": "ফার্সি", "ms": "মালয়", "id": "ইন্দোনেশীয়",
+    "vi": "ভিয়েতনামি", "ne": "নেপালি", "ta": "তামিল", "te": "তেলুগু",
+    "pa": "পাঞ্জাবি", "gu": "গুজরাটি", "el": "গ্রিক", "nl": "ডাচ",
+    "sv": "সুইডিশ", "pl": "পোলিশ", "uk": "ইউক্রেনীয়", "he": "হিব্রু"
+  };
+
   const SPEECH_LOCALES = {
-    "en": "en-US",
-    "bn": "bn-BD",
-    "ar": "ar-SA",
-    "hi": "hi-IN",
-    "es": "es-ES",
-    "fr": "fr-FR",
-    "de": "de-DE",
-    "ja": "ja-JP",
-    "zh-CN": "zh-CN",
-    "ko": "ko-KR",
-    "ru": "ru-RU",
-    "pt": "pt-PT",
-    "it": "it-IT",
-    "tr": "tr-TR",
-    "th": "th-TH",
-    "ur": "ur-PK",
-    "id": "id-ID",
-    "vi": "vi-VN",
-    "fa": "fa-IR",
-    "ms": "ms-MY",
+    "en": "en-US", "bn": "bn-BD", "ar": "ar-SA", "hi": "hi-IN", "es": "es-ES",
+    "fr": "fr-FR", "de": "de-DE", "ja": "ja-JP", "zh-CN": "zh-CN", "ko": "ko-KR",
+    "ru": "ru-RU", "pt": "pt-PT", "it": "it-IT", "tr": "tr-TR", "th": "th-TH",
+    "ur": "ur-PK", "id": "id-ID", "vi": "vi-VN", "fa": "fa-IR", "ms": "ms-MY",
     "af":"af-ZA","sq":"sq-AL","am":"am-ET","az":"az-AZ","eu":"eu-ES","bg":"bg-BG",
     "ca":"ca-ES","hr":"hr-HR","cs":"cs-CZ","da":"da-DK","nl":"nl-NL","fi":"fi-FI",
     "el":"el-GR","gu":"gu-IN","he":"he-IL","hu":"hu-HU","is":"is-IS","kn":"kn-IN",
@@ -1258,25 +1262,7 @@
     "zh-TW":"zh-TW"
   };
 
-  // Build both language menus from one shared, searchable language catalogue.
-  function populateLanguageMenus() {
-    const sourceDefault = sourceLangEl.value || "auto";
-    const targetDefault = targetLangEl.value || "bn";
-    [sourceLangEl, targetLangEl].forEach((select, index) => {
-      const current = index === 0 ? sourceDefault : targetDefault;
-      select.innerHTML = "";
-      Object.entries(LANG_NAMES).forEach(([code, name]) => {
-        if (index === 1 && code === "auto") return;
-        const option = document.createElement("option");
-        option.value = code;
-        option.textContent = name;
-        select.appendChild(option);
-      });
-      select.value = current;
-    });
-  }
-
-  // DOM Elements
+  // DOM Elements declared first (clean hoisting)
   const sourceLangEl = document.getElementById("sourceLang");
   const targetLangEl = document.getElementById("targetLang");
   const swapLangBtn = document.getElementById("swapLangBtn");
@@ -1303,19 +1289,23 @@
   const clearHistoryBtn = document.getElementById("clearHistoryBtn");
   const historyListEl = document.getElementById("historyList");
   const toastEl = document.getElementById("toast");
-  populateLanguageMenus();
+  const languageSearchEl = document.getElementById("languageSearch");
+  const languageSearchStatusEl = document.getElementById("languageSearchStatus");
 
   let currentTranslation = "";
   let currentTranslit = "";
   let currentFontSize = 18;
   let activeTab = "recent";
   let debounceTimer = null;
+  let translationRequestId = 0;
+  let activeTranslationController = null;
+
   function safeStorageGet(key, fallback = null) {
     try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
   }
   function safeStorageSet(key, value) {
     try { localStorage.setItem(key, value); return true; }
-    catch { showToast("ব্রাউজারের স্টোরেজে সংরক্ষণ করা যায়নি"); return false; }
+    catch { showToast("ব্রাউজারের স্টোরেজে সংরক্ষণ করা যায়নি"); return false; }
   }
   function readStoredList(key) {
     try {
@@ -1325,8 +1315,23 @@
   }
   let recentItems = readStoredList("gtp_recent");
   let savedItems = readStoredList("gtp_saved");
-  let translationRequestId = 0;
-  let activeTranslationController = null;
+
+  function buildLanguageOptions(select, includeAuto, preserveValue) {
+    select.replaceChildren();
+    Object.entries(LANG_NAMES).forEach(([code, name]) => {
+      if (!includeAuto && code === "auto") return;
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+    if (preserveValue && Array.from(select.options).some(o => o.value === preserveValue)) {
+      select.value = preserveValue;
+    }
+  }
+
+  buildLanguageOptions(sourceLangEl, true, "auto");
+  buildLanguageOptions(targetLangEl, false, "bn");
 
   // Toast Helper
   function showToast(msg) {
@@ -1436,6 +1441,7 @@
       activeTranslationController = null;
     }
   }
+
   function resetOutput() {
     cancelPendingTranslation();
     currentTranslation = "";
@@ -1448,7 +1454,48 @@
     saveBtn.textContent = "☆ Save";
   }
 
-  // Translation Engine
+  // Fallback Translation via MyMemory
+  function splitTextByBytes(str, maxBytes = 450) {
+    const encoder = new TextEncoder();
+    const chunks = [];
+    let current = "";
+    let currentBytes = 0;
+    for (const char of str) {
+      const charBytes = encoder.encode(char).length;
+      if (currentBytes + charBytes > maxBytes && current) {
+        chunks.push(current);
+        current = char;
+        currentBytes = charBytes;
+      } else {
+        current += char;
+        currentBytes += charBytes;
+      }
+    }
+    if (current) chunks.push(current);
+    return chunks;
+  }
+
+  async function translateWithMyMemory(text, sl, tl, signal) {
+    const sourceCode = sl === "auto" ? "auto" : sl;
+    const langPair = `${sourceCode}|${tl}`;
+    const chunks = splitTextByBytes(text, 450);
+    let translated = "";
+    for (const chunk of chunks) {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${encodeURIComponent(langPair)}`;
+      const res = await fetch(url, { signal, cache: "no-store" });
+      if (!res.ok) throw new Error("MyMemory HTTP " + res.status);
+      const data = await res.json();
+      if (data.responseStatus && Number(data.responseStatus) !== 200) {
+        throw new Error(data.responseDetails || "MyMemory failed");
+      }
+      const part = data.responseData?.translatedText || "";
+      if (!part) throw new Error("Empty MyMemory response");
+      translated += part + " ";
+    }
+    return translated.trim();
+  }
+
+  // Translation Engine with Automatic Fallback
   async function performTranslation(saveToRecent = true) {
     const text = sourceTextEl.value.trim();
     if (!text) {
@@ -1467,6 +1514,7 @@
       translationTimedOut = true;
       controller.abort();
     }, 20000);
+
     currentTranslation = "";
     currentTranslit = "";
     updateSaveButtonState();
@@ -1475,31 +1523,40 @@
     translatedOutputEl.innerHTML = `<div class="loading-dots">Translating <span></span><span></span><span></span></div>`;
     translitOutputEl.style.display = "none";
 
+    let detectedCode = null;
+    let usedFallback = false;
+
     try {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
-      const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
-      if (!res.ok) {
-        const statusError = new Error(`Translation service returned ${res.status}`);
-        statusError.httpStatus = res.status;
-        throw statusError;
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
+        const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (requestId !== translationRequestId) return;
+
+        let translated = "";
+        let translit = "";
+        if (Array.isArray(data[0])) {
+          data[0].forEach(chunk => {
+            if (chunk[0]) translated += chunk[0];
+            if (chunk[2]) translit += chunk[2] + " ";
+          });
+        }
+        if (!translated.trim()) throw new Error("Empty primary translation");
+        currentTranslation = translated.trim();
+        currentTranslit = translit.trim();
+        if (sl === "auto" && data[2]) detectedCode = data[2];
+      } catch (primaryErr) {
+        if (translationTimedOut) throw primaryErr;
+        // Automatic fallback to MyMemory
+        usedFallback = true;
+        const fallbackText = await translateWithMyMemory(text, sl, tl, controller.signal);
+        if (requestId !== translationRequestId) return;
+        currentTranslation = fallbackText;
+        currentTranslit = "";
       }
-      const data = await res.json();
-      if (requestId !== translationRequestId) return;
 
-      let translated = "";
-      let translit = "";
-
-      if (Array.isArray(data[0])) {
-        data[0].forEach(chunk => {
-          if (chunk[0]) translated += chunk[0];
-          if (chunk[2]) translit += chunk[2] + " ";
-        });
-      }
-
-      currentTranslation = translated.trim();
-      currentTranslit = translit.trim();
-
-      translatedOutputEl.textContent = currentTranslation || "অনুবাদ পাওয়া যায়নি।";
+      translatedOutputEl.textContent = currentTranslation || "অনুবাদ পাওয়া যায়নি।";
 
       if (currentTranslit && currentTranslit.toLowerCase() !== currentTranslation.toLowerCase()) {
         translitOutputEl.textContent = "Pronunciation: " + currentTranslit;
@@ -1508,8 +1565,8 @@
         translitOutputEl.style.display = "none";
       }
 
-      if (sl === "auto" && data[2] && LANG_NAMES[data[2]]) {
-        detectedBadge.textContent = "Detected: " + LANG_NAMES[data[2]];
+      if (sl === "auto" && detectedCode && LANG_NAMES[detectedCode]) {
+        detectedBadge.textContent = "Detected: " + LANG_NAMES[detectedCode];
         detectedBadge.style.display = "inline-block";
       } else {
         detectedBadge.style.display = "none";
@@ -1520,12 +1577,15 @@
       if (saveToRecent && currentTranslation) {
         addHistoryItem(recentItems, "gtp_recent", {
           id: Date.now(),
-          from: LANG_NAMES[data[2]] || LANG_NAMES[sl],
+          from: LANG_NAMES[detectedCode] || LANG_NAMES[sl],
           to: LANG_NAMES[tl],
           src: text,
           dst: currentTranslation
         });
         if (activeTab === "recent") renderHistory();
+      }
+      if (usedFallback) {
+        showToast("ব্যাকআপ অনুবাদ ইঞ্জিন ব্যবহার করা হয়েছে");
       }
     } catch (err) {
       if (requestId !== translationRequestId) return;
@@ -1533,11 +1593,11 @@
       currentTranslation = "";
       currentTranslit = "";
       translatedOutputEl.textContent = translationTimedOut
-        ? "অনুবাদে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
-        : "অনুবাদ করা যায়নি। ইন্টারনেট সংযোগ বা অনুবাদ সেবার অবস্থা পরীক্ষা করে আবার চেষ্টা করুন।";
+        ? "অনুবাদে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+        : "অনুবাদ করা যায়নি। ইন্টারনেট সংযোগ বা অনুবাদ সেবার অবস্থা পরীক্ষা করে আবার চেষ্টা করুন।";
       translitOutputEl.style.display = "none";
       updateSaveButtonState();
-      showToast(translationTimedOut ? "অনুবাদের সময় শেষ হয়েছে" : "অনুবাদ ব্যর্থ হয়েছে");
+      showToast(translationTimedOut ? "অনুবাদের সময় শেষ হয়েছে" : "অনুবাদ ব্যর্থ হয়েছে");
     } finally {
       clearTimeout(translationTimeout);
       if (requestId === translationRequestId) activeTranslationController = null;
@@ -1554,12 +1614,12 @@
         sourceTextEl.value = clip.slice(0, 5000);
         updateCharCount();
         performTranslation(true);
-        showToast("টেক্সট পেস্ট করা হয়েছে");
+        showToast("টেক্সট পেস্ট করা হয়েছে");
       } else {
-        showToast("ক্লিপবোর্ড খালি রয়েছে");
+        showToast("ক্লিপবোর্ড খালি রয়েছে");
       }
     } catch {
-      showToast("ব্রাউজার থেকে পেস্ট অনুমতি পাওয়া যায়নি");
+      showToast("ব্রাউজার থেকে পেস্ট অনুমতি পাওয়া যায়নি");
     }
   });
 
@@ -1581,7 +1641,7 @@
       await navigator.clipboard.writeText(currentTranslation);
       showToast("Copied!");
     } catch {
-      showToast("কপি করা সম্ভব হয়নি");
+      showToast("কপি করা সম্ভব হয়নি");
     }
   });
 
@@ -1626,7 +1686,7 @@
     };
 
     recognition.onerror = () => {
-      showToast("ভয়েস ইনপুট নেওয়া সম্ভব হয়নি");
+      showToast("ভয়েস ইনপুট নেওয়া সম্ভব হয়নি");
     };
 
     recognition.onend = () => {
@@ -1638,40 +1698,39 @@
 
   voiceBtn.addEventListener("click", () => {
     if (!recognition) {
-      showToast("এই ব্রাউজারে ভয়েস ইনপুট সাপোর্ট করে না");
+      showToast("এই ব্রাউজারে ভয়েস ইনপুট সাপোর্ট করে না");
       return;
     }
     if (isRecording) {
       recognition.stop();
     } else {
       const srcCode = sourceLangEl.value === "auto" ? "bn-BD" : (SPEECH_LOCALES[sourceLangEl.value] || "en-US");
-      if (sourceLangEl.value === "auto") showToast("ভয়েস ইনপুটে বাংলা ধরা হবে; অন্য ভাষার জন্য ভাষা নির্বাচন করুন");
+      if (sourceLangEl.value === "auto") showToast("ভয়েস ইনপুটে বাংলা ধরা হবে; অন্য ভাষার জন্য ভাষা নির্বাচন করুন");
       recognition.lang = srcCode;
-      try { recognition.start(); } catch { showToast("ভয়েস ইনপুট শুরু করা যায়নি; আবার চেষ্টা করুন"); }
+      try { recognition.start(); } catch { showToast("ভয়েস ইনপুট শুরু করা যায়নি; আবার চেষ্টা করুন"); }
     }
   });
 
   // Share Button
   shareBtn.addEventListener("click", async () => {
     if (!currentTranslation) {
-      showToast("শেয়ার করার মতো কোনো অনুবাদ নেই");
+      showToast("শেয়ার করার মতো কোনো অনুবাদ নেই");
       return;
     }
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Global Translator Pro",
-          text: `${sourceTextEl.value.trim()}
-→ ${currentTranslation}`
+          title: "Global Translator Pro MAX",
+          text: `${sourceTextEl.value.trim()}\n→ ${currentTranslation}`
         });
       } catch {}
     } else {
       try {
         if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
         await navigator.clipboard.writeText(currentTranslation);
-        showToast("শেয়ার অপশন না থাকায় কপি করা হয়েছে");
+        showToast("শেয়ার অপশন না থাকায় কপি করা হয়েছে");
       } catch {
-        showToast("শেয়ার বা কপি করা সম্ভব হয়নি");
+        showToast("শেয়ার বা কপি করা সম্ভব হয়নি");
       }
     }
   });
@@ -1698,7 +1757,7 @@
     if (idx > -1) {
       savedItems.splice(idx, 1);
       safeStorageSet("gtp_saved", JSON.stringify(savedItems));
-      showToast("সেভ তালিকা থেকে সরানো হয়েছে");
+      showToast("সেভ তালিকা থেকে সরানো হয়েছে");
     } else {
       addHistoryItem(savedItems, "gtp_saved", {
         id: Date.now(),
@@ -1707,7 +1766,7 @@
         src,
         dst: currentTranslation
       });
-      showToast("অনুবাদ সেভ করা হয়েছে!");
+      showToast("অনুবাদ সেভ করা হয়েছে!");
     }
     updateSaveButtonState();
     if (activeTab === "saved") renderHistory();
@@ -1727,6 +1786,8 @@
     activeTab = "recent";
     tabRecent.classList.add("active");
     tabSaved.classList.remove("active");
+    tabRecent.setAttribute("aria-selected", "true");
+    tabSaved.setAttribute("aria-selected", "false");
     renderHistory();
   });
 
@@ -1734,6 +1795,8 @@
     activeTab = "saved";
     tabSaved.classList.add("active");
     tabRecent.classList.remove("active");
+    tabSaved.setAttribute("aria-selected", "true");
+    tabRecent.setAttribute("aria-selected", "false");
     renderHistory();
   });
 
@@ -1741,12 +1804,12 @@
     if (activeTab === "recent") {
       recentItems = [];
       safeStorageSet("gtp_recent", "[]");
-      showToast("রিসেন্ট হিস্ট্রি মুছে ফেলা হয়েছে");
+      showToast("রিসেন্ট হিস্ট্রি মুছে ফেলা হয়েছে");
     } else {
       savedItems = [];
       safeStorageSet("gtp_saved", "[]");
       updateSaveButtonState();
-      showToast("সেভ করা অনুবাদ মুছে ফেলা হয়েছে");
+      showToast("সেভ করা অনুবাদ মুছে ফেলা হয়েছে");
     }
     renderHistory();
   });
@@ -1803,22 +1866,7 @@
       .replace(/"/g, "&quot;");
   }
 
-
-  // Searchable language list. Rebuild native select options instead of hiding
-  // individual options, because hidden <option> support is inconsistent on mobile.
-  const languageSearchEl = document.getElementById("languageSearch");
-  const LANGUAGE_LOCAL_NAMES = {
-    "auto": "স্বয়ংক্রিয় ভাষা ভাষা শনাক্ত করুন", "af": "আফ্রিকান্স", "ar": "আরবি",
-    "bn": "বাংলা", "zh-CN": "চীনা সরলীকৃত", "zh-TW": "চীনা প্রথাগত",
-    "en": "ইংরেজি", "fr": "ফরাসি", "de": "জার্মান", "hi": "হিন্দি",
-    "ja": "জাপানি", "ko": "কোরিয়ান", "pt": "পর্তুগিজ", "ru": "রুশ",
-    "es": "স্প্যানিশ", "ur": "উর্দু", "it": "ইতালীয়", "tr": "তুর্কি",
-    "th": "থাই", "fa": "ফার্সি", "ms": "মালয়", "id": "ইন্দোনেশীয়",
-    "vi": "ভিয়েতনামি", "ne": "নেপালি", "ta": "তামিল", "te": "তেলুগু",
-    "pa": "পাঞ্জাবি", "gu": "গুজরাটি", "el": "গ্রিক", "nl": "ডাচ",
-    "sv": "সুইডিশ", "pl": "পোলিশ", "uk": "ইউক্রেনীয়", "he": "হিব্রু"
-  };
-  const languageSearchStatusEl = document.getElementById("languageSearchStatus");
+  // Searchable language list
   function filterLanguageMenus() {
     const query = languageSearchEl.value.trim().toLocaleLowerCase();
     let sourceMatches = 0;
@@ -1833,8 +1881,6 @@
       if (index === 0) sourceMatches = matches.length;
       else targetMatches = matches.length;
 
-      // Keep the currently selected language visible while showing search matches.
-      // This prevents typing in the shared search box from silently changing either language.
       const currentName = LANG_NAMES[previousValue];
       const currentIsMatch = matches.some(([code]) => code === previousValue);
       const visibleOptions = (!currentIsMatch && currentName)
@@ -1844,7 +1890,7 @@
       if (!visibleOptions.length) {
         const empty = document.createElement("option");
         empty.value = "";
-        empty.textContent = "কোনো ভাষা পাওয়া যায়নি / No languages found";
+        empty.textContent = "কোনো ভাষা পাওয়া যায়নি / No languages found";
         empty.disabled = true;
         empty.selected = true;
         select.appendChild(empty);
@@ -1865,7 +1911,7 @@
   }
   languageSearchEl.addEventListener("input", filterLanguageMenus);
 
-  // Dictionary lookup (English dictionary API)
+  // Dictionary lookup
   const dictionaryInput = document.getElementById("dictionaryInput");
   const dictionaryBtn = document.getElementById("dictionaryBtn");
   const dictionaryResult = document.getElementById("dictionaryResult");
@@ -1937,7 +1983,7 @@
   const backupStatus = document.getElementById("backupStatus");
   exportDataBtn.addEventListener("click", () => {
     const backup = {
-      app: "Global Translator Pro X",
+      app: "Global Translator Pro MAX",
       version: 1,
       exportedAt: new Date().toISOString(),
       recent: recentItems,
@@ -1947,13 +1993,13 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "global-translator-pro-x-backup.json";
+    a.download = "global-translator-pro-max-backup.json";
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     backupStatus.textContent = "Backup file exported.";
-    showToast("ব্যাকআপ ডাউনলোড হয়েছে");
+    showToast("ব্যাকআপ ডাউনলোড হয়েছে");
   });
   importDataBtn.addEventListener("click", () => importDataFile.click());
   importDataFile.addEventListener("change", async () => {
@@ -1974,17 +2020,16 @@
       renderHistory();
       updateSaveButtonState();
       backupStatus.textContent = "Backup restored successfully.";
-      showToast("ব্যাকআপ রিস্টোর হয়েছে");
+      showToast("ব্যাকআপ রিস্টোর হয়েছে");
     } catch {
       backupStatus.textContent = "Could not restore this file. Please choose a valid Global Translator backup.";
-      showToast("ব্যাকআপ ফাইলটি সঠিক নয়");
+      showToast("ব্যাকআপ ফাইলটি সঠিক নয়");
     } finally {
       importDataFile.value = "";
     }
   });
 
-  // Rising & Dissolving Dust Particle Generator inside Footer Box
-  // PRO MAX: local image OCR and PDF text extraction.
+  // OCR & PDF extraction
   const fileStatusEl = document.getElementById('fileStatus');
   const fileProgressEl = document.getElementById('fileProgress');
   function setFileStatus(message, progress) {
@@ -2022,6 +2067,7 @@
       }, {once:true});
     });
   }
+
   document.getElementById('ocrBtn').addEventListener('click', async () => {
     const file = document.getElementById('ocrFile').files[0];
     if (!file) return showToast('Please choose an image first.');
@@ -2046,7 +2092,8 @@
       const extractedText = (result.data.text || '').trim();
       if (!extractedText) throw new Error('No readable text found. Try a clearer, well-lit image.');
       sourceTextEl.value = extractedText.slice(0, 5000); updateCharCount(); resetOutput();
-      setFileStatus('Text extracted successfully. It has been placed in the translator.', 100);
+      const cutNote = extractedText.length > 5000 ? ' (Only first 5,000 characters kept.)' : '';
+      setFileStatus('Text extracted successfully' + cutNote + '. Placed in the translator.', 100);
       sourceTextEl.scrollIntoView({behavior:'smooth',block:'center'}); showToast('Image text extracted.');
     } catch (e) {
       setFileStatus((e && e.message) || 'Image OCR failed. Check internet access and try again.', 0);
@@ -2055,6 +2102,7 @@
       btn.disabled = false;
     }
   });
+
   document.getElementById('pdfBtn').addEventListener('click', async () => {
     const file = document.getElementById('pdfFile').files[0];
     if (!file) return showToast('Please choose a PDF first.');
@@ -2082,8 +2130,6 @@
       }
       extracted = extracted.trim();
 
-      // Scanned PDFs contain page images rather than selectable text. If no text
-      // was found, OCR a small, bounded number of pages in the browser.
       if (!extracted) {
         setFileStatus('No selectable text found. Starting OCR for up to 5 scanned pages…', 58);
         await loadExternalScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js', () => !!(window.Tesseract && window.Tesseract.createWorker));
@@ -2136,7 +2182,7 @@
     }
   });
 
-// 100 built-in vocabulary words; daily word rotates by calendar day.
+  // 100 built-in vocabulary words
   const vocab = [
     ['Curious','কৌতূহলী','She is curious about the world.'],
     ['Improve','উন্নতি করা','I want to improve my English.'],
@@ -2149,20 +2195,20 @@
     ['Honest','সৎ','An honest person tells the truth.'],
     ['Knowledge','জ্ঞান','Knowledge is valuable.'],
     ['Creative','সৃজনশীল','She has a creative idea.'],
-    ['Support','সহায়তা করা','Friends support each other.'],
+    ['Support','সহায়তা করা','Friends support each other.'],
     ['Ability','ক্ষমতা','Everyone has a special ability.'],
     ['Accept','গ্রহণ করা','Please accept my invitation.'],
     ['Accurate','নির্ভুল','The answer is accurate.'],
     ['Adventure','দুঃসাহসিক অভিযান','They went on an adventure.'],
     ['Advice','পরামর্শ','My teacher gave me good advice.'],
-    ['Agree','একমত হওয়া','I agree with your idea.'],
-    ['Allow','অনুমতি দেওয়া','My parents allow me to study.'],
+    ['Agree','একমত হওয়া','I agree with your idea.'],
+    ['Allow','অনুমতি দেওয়া','My parents allow me to study.'],
     ['Ancient','প্রাচীন','We visited an ancient building.'],
-    ['Appear','দেখা দেওয়া','Stars appear at night.'],
-    ['Appreciate','প্রশংসা করা / মূল্যায়ন করা','I appreciate your help.'],
+    ['Appear','দেখা দেওয়া','Stars appear at night.'],
+    ['Appreciate','প্রশংসা করা / মূল্যায়ন করা','I appreciate your help.'],
     ['Arrange','সাজানো / ব্যবস্থা করা','Please arrange the books.'],
     ['Attention','মনোযোগ','Pay attention in class.'],
-    ['Avoid','এড়িয়ে চলা','Avoid wasting your time.'],
+    ['Avoid','এড়িয়ে চলা','Avoid wasting your time.'],
     ['Balance','ভারসাম্য','Keep a balance between study and rest.'],
     ['Believe','বিশ্বাস করা','Believe in your ability.'],
     ['Benefit','উপকার','Exercise has many benefits.'],
@@ -2175,18 +2221,18 @@
     ['Communicate','যোগাযোগ করা','We communicate through language.'],
     ['Compare','তুলনা করা','Compare the two pictures.'],
     ['Complete','সম্পূর্ণ করা','Complete your homework today.'],
-    ['Concentrate','মনোযোগ দেওয়া','Concentrate on your lesson.'],
+    ['Concentrate','মনোযোগ দেওয়া','Concentrate on your lesson.'],
     ['Confident','আত্মবিশ্বাসী','She feels confident before the test.'],
     ['Consider','বিবেচনা করা','Consider all the options.'],
-    ['Continue','চালিয়ে যাওয়া','Continue learning every day.'],
+    ['Continue','চালিয়ে যাওয়া','Continue learning every day.'],
     ['Convenient','সুবিধাজনক','This time is convenient for me.'],
     ['Create','তৈরি করা','They create useful apps.'],
-    ['Decide','সিদ্ধান্ত নেওয়া','I will decide tomorrow.'],
-    ['Decrease','কমে যাওয়া','The noise began to decrease.'],
+    ['Decide','সিদ্ধান্ত নেওয়া','I will decide tomorrow.'],
+    ['Decrease','কমে যাওয়া','The noise began to decrease.'],
     ['Defend','রক্ষা করা','We should defend our rights.'],
     ['Depend','নির্ভর করা','Success does not depend on luck alone.'],
     ['Describe','বর্ণনা করা','Describe your favourite place.'],
-    ['Develop','উন্নয়ন করা','We want to develop new skills.'],
+    ['Develop','উন্নয়ন করা','We want to develop new skills.'],
     ['Different','ভিন্ন','We have different opinions.'],
     ['Difficult','কঠিন','This question is difficult.'],
     ['Effort','প্রচেষ্টা','Your effort will bring progress.'],
@@ -2201,7 +2247,7 @@
     ['Explore','অনুসন্ধান করা','They explore new ideas.'],
     ['Familiar','পরিচিত','This place looks familiar.'],
     ['Famous','বিখ্যাত','The city is famous for its history.'],
-    ['Flexible','নমনীয়','A flexible plan can be useful.'],
+    ['Flexible','নমনীয়','A flexible plan can be useful.'],
     ['Focus','মনোযোগ কেন্দ্রীভূত করা','Focus on your main goal.'],
     ['Freedom','স্বাধীনতা','Freedom is important to everyone.'],
     ['Friendly','বন্ধুসুলভ','Our neighbours are friendly.'],
@@ -2211,15 +2257,15 @@
     ['Growth','বৃদ্ধি','Reading supports personal growth.'],
     ['Habit','অভ্যাস','Reading is a good habit.'],
     ['Healthy','সুস্থ','A healthy routine is important.'],
-    ['Helpful','সহায়ক','This guide is helpful.'],
+    ['Helpful','সহায়ক','This guide is helpful.'],
     ['Imagine','কল্পনা করা','Imagine a better future.'],
     ['Important','গুরুত্বপূর্ণ','English is an important skill.'],
-    ['Increase','বৃদ্ধি পাওয়া','Practice can increase your confidence.'],
+    ['Increase','বৃদ্ধি পাওয়া','Practice can increase your confidence.'],
     ['Independent','স্বাধীন','She is an independent learner.'],
     ['Industry','শিল্প','Technology changes the industry.'],
     ['Inspire','অনুপ্রাণিত করা','Great stories inspire people.'],
     ['Journey','যাত্রা','Learning is a lifelong journey.'],
-    ['Justice','ন্যায়বিচার','Everyone deserves justice.'],
+    ['Justice','ন্যায়বিচার','Everyone deserves justice.'],
     ['Language','ভাষা','Language connects people.'],
     ['Leader','নেতা','A good leader listens to others.'],
     ['Learn','শেখা','We learn from our mistakes.'],
@@ -2229,13 +2275,13 @@
     ['Method','পদ্ধতি','This method is easy to follow.'],
     ['Motivate','অনুপ্রাণিত করা','Good results motivate students.'],
     ['Natural','প্রাকৃতিক','The lake has natural beauty.'],
-    ['Necessary','প্রয়োজনীয়','Sleep is necessary for health.'],
+    ['Necessary','প্রয়োজনীয়','Sleep is necessary for health.'],
     ['Notice','লক্ষ্য করা','Did you notice the difference?'],
     ['Patiently','ধৈর্যসহকারে','She waited patiently.'],
     ['Perform','সম্পাদন করা','The team will perform well.'],
     ['Possible','সম্ভব','Anything is possible with effort.'],
     ['Practice','অনুশীলন করা','Practice English every day.'],
-    ['Prepare','প্রস্তুতি নেওয়া','Prepare well for the exam.'],
+    ['Prepare','প্রস্তুতি নেওয়া','Prepare well for the exam.'],
     ['Prevent','প্রতিরোধ করা','Exercise can help prevent illness.'],
     ['Progress','অগ্রগতি','You are making good progress.']
   ];
@@ -2251,7 +2297,11 @@
   }
   const dayIndex = Math.floor(Date.now()/86400000) % vocab.length;
   showVocab(dayIndex);
-  document.getElementById('nextWordBtn').addEventListener('click', () => showVocab(currentVocab+1));
+  document.getElementById('nextWordBtn').addEventListener('click', () => {
+    showVocab(currentVocab+1);
+    quizIndex = 0; quizScore = 0;
+    document.getElementById('quizArea').textContent = '';
+  });
   document.getElementById('speakWordBtn').addEventListener('click', () => {
     if (!('speechSynthesis' in window)) return showToast('Speech is not supported in this browser.');
     const utterance = new SpeechSynthesisUtterance(vocab[currentVocab][0]); utterance.lang='en-US'; speechSynthesis.cancel(); speechSynthesis.speak(utterance);
@@ -2264,45 +2314,71 @@
     const options = [correct,...wrongs].sort((a,b) => a[1].localeCompare(b[1]));
     area.innerHTML = '<strong>Q' + (quizIndex+1) + '/5: What does “' + correct[0] + '” mean?</strong><div class="quiz-options"></div>';
     const grid = area.querySelector('.quiz-options');
-    options.forEach(option => { const b=document.createElement('button'); b.className='quiz-option'; b.type='button'; b.textContent=option[1]; b.addEventListener('click',()=>{
-      [...grid.children].forEach(x=>x.disabled=true);
-      if(option===correct){quizScore++;b.textContent+=' ✓';} else {b.textContent+=' ✕';}
-      setTimeout(()=>{quizIndex++;renderQuiz();},650);
-    }); grid.appendChild(b); });
+    options.forEach(option => {
+      const b=document.createElement('button');
+      b.className='quiz-option'; b.type='button'; b.textContent=option[1];
+      b.addEventListener('click',()=>{
+        [...grid.children].forEach(x=>x.disabled=true);
+        if(option===correct){quizScore++;b.textContent+=' ✓';} else {b.textContent+=' ✕';}
+        setTimeout(()=>{quizIndex++;renderQuiz();},650);
+      });
+      grid.appendChild(b);
+    });
   }
   document.getElementById('quizBtn').addEventListener('click',()=>{quizIndex=0;quizScore=0;renderQuiz();});
 
+  // Upgraded Multi-Layer Dust Particle Generator
   function initDustParticles() {
     const dustLayer = document.getElementById("dustLayer");
+    if (!dustLayer) return;
     dustLayer.innerHTML = "";
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const colors = isDark
-      ? ["rgba(96, 165, 250, 0.9)", "rgba(192, 132, 252, 0.85)", "rgba(56, 189, 248, 0.85)", "rgba(255, 255, 255, 0.65)"]
-      : ["rgba(37, 99, 235, 0.65)", "rgba(124, 58, 237, 0.6)", "rgba(14, 165, 233, 0.65)", "rgba(99, 102, 241, 0.55)"];
+      ? ["rgba(96, 165, 250, 0.95)", "rgba(192, 132, 252, 0.9)", "rgba(56, 189, 248, 0.9)", "rgba(255, 255, 255, 0.85)"]
+      : ["rgba(37, 99, 235, 0.75)", "rgba(124, 58, 237, 0.7)", "rgba(14, 165, 233, 0.8)", "rgba(99, 102, 241, 0.65)"];
 
-    const particleCount = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 34;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const particleCount = reduceMotion ? 0 : 46;
+
     for (let i = 0; i < particleCount; i++) {
       const p = document.createElement("span");
-      p.className = "dust-particle";
+      const isSparkle = Math.random() < 0.28;
+      p.className = "dust-particle" + (isSparkle ? " sparkle" : "");
 
-      const size = (Math.random() * 4.2 + 2).toFixed(1);
-      const left = (Math.random() * 96 + 2).toFixed(1);
-      const duration = (Math.random() * 4.5 + 4.2).toFixed(2);
-      const delay = (Math.random() * -8).toFixed(2);
-      const driftMid = ((Math.random() - 0.5) * 28).toFixed(1) + "px";
-      const driftEnd = ((Math.random() - 0.5) * 55).toFixed(1) + "px";
+      // Depth layer simulation: smaller/blurrier in back, crisp & bright in front
+      const depth = Math.random();
+      const size = isSparkle
+        ? (Math.random() * 3.5 + 3.5).toFixed(1)
+        : (depth < 0.35 ? Math.random() * 6 + 4 : Math.random() * 3.2 + 1.8).toFixed(1);
+      const left = (Math.random() * 94 + 3).toFixed(1);
+      const duration = (Math.random() * 5.5 + 4.8).toFixed(2);
+      const delay = (Math.random() * -10).toFixed(2);
+      const driftMid = ((Math.random() - 0.5) * 34).toFixed(1) + "px";
+      const driftEnd = ((Math.random() - 0.5) * 68).toFixed(1) + "px";
       const color = colors[Math.floor(Math.random() * colors.length)];
+      const peakOpacity = (0.55 + Math.random() * 0.45).toFixed(2);
 
       p.style.width = `${size}px`;
       p.style.height = `${size}px`;
       p.style.left = `${left}%`;
       p.style.background = color;
-      p.style.boxShadow = `0 0 ${Number(size) * 2.2}px ${color}`;
-      p.style.animationDuration = `${duration}s`;
-      p.style.animationDelay = `${delay}s`;
       p.style.setProperty("--drift-x-mid", driftMid);
       p.style.setProperty("--drift-x-end", driftEnd);
+      p.style.setProperty("--peak-opacity", peakOpacity);
 
+      if (isSparkle) {
+        // 4-point star sparkle
+        p.style.borderRadius = "1px";
+        p.style.boxShadow = `0 0 ${Number(size) * 2.4}px ${color}, 0 0 ${Number(size) * 4}px ${color}`;
+      } else {
+        p.style.boxShadow = `0 0 ${Number(size) * 2.2}px ${color}`;
+        if (depth < 0.35) {
+          p.style.filter = "blur(1.5px)";
+        }
+      }
+
+      p.style.animationDuration = `${duration}s`;
+      p.style.animationDelay = `${delay}s`;
       dustLayer.appendChild(p);
     }
   }
@@ -2336,7 +2412,7 @@
     showToast("Global Translator Pro MAX installed!");
   });
 
-  // Register the service worker only on HTTPS or localhost.
+  // Register service worker
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js", { scope: "./" })
@@ -2345,8 +2421,7 @@
     });
   }
 
-  // Receive shared text from other apps through the installed PWA Share Target.
-  // Supported payload fields: title, text and url (GET query parameters).
+  // Receive shared text from other apps
   function handleIncomingShare() {
     const incomingUrl = new URL(window.location.href);
     const sharedText = (incomingUrl.searchParams.get("text") || "").trim();
@@ -2355,27 +2430,25 @@
     const content = sharedText || sharedTitle || sharedLink;
     if (!content) return;
 
-    // Prefer the selected/shared text. If only a URL was shared, place that URL in the editor.
     sourceTextEl.value = content.slice(0, 5000);
     updateCharCount();
     resetOutput();
     sourceTextEl.scrollIntoView({ behavior: "smooth", block: "center" });
     sourceTextEl.focus({ preventScroll: true });
 
-    // Remove share parameters so refreshing the app does not submit the same text again.
     incomingUrl.searchParams.delete("title");
     incomingUrl.searchParams.delete("text");
     incomingUrl.searchParams.delete("url");
     const cleanUrl = incomingUrl.pathname + (incomingUrl.search ? incomingUrl.search : "") + incomingUrl.hash;
     window.history.replaceState({}, document.title, cleanUrl);
 
-    showToast("অন্য অ্যাপ থেকে লেখা পাওয়া গেছে — অনুবাদ শুরু হচ্ছে");
+    showToast("অন্য অ্যাপ থেকে লেখা পাওয়া গেছে — অনুবাদ শুরু হচ্ছে");
     if (sourceTextEl.value.trim()) {
       setTimeout(() => performTranslation(false), 120);
     }
   }
 
-  // Dismiss the opening animation after a short branded intro, or let users skip it.
+  // Dismiss opening splash
   const appSplash = document.getElementById("appSplash");
   function closeAppSplash() {
     if (!appSplash || appSplash.classList.contains("splash-hide")) return;
