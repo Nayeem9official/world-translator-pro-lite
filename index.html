@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="83oMIf-6Tr44V_KTjlyzlm5fmtrTyIG3rHX9-qxvwYU" />
-<meta name="google-site-verification" content="fFZvkZPNS4Tlq7hdTo_I4i3fI12T0ouRsu49Uxwg02M" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2563eb">
 <meta name="description" content="Global Translator Pro MAX — translate, learn and explore languages.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2136,14 +2136,108 @@
     }
   });
 
-  // Small built-in vocabulary pack; daily word rotates by calendar day.
+// 100 built-in vocabulary words; daily word rotates by calendar day.
   const vocab = [
-    ['Curious','কৌতূহলী','She is curious about the world.'],['Improve','উন্নতি করা','I want to improve my English.'],
-    ['Reliable','নির্ভরযোগ্য','Choose a reliable source.'],['Opportunity','সুযোগ','This is a great opportunity.'],
-    ['Courage','সাহস','Courage helps us face challenges.'],['Discover','আবিষ্কার করা','We discover something new every day.'],
-    ['Patient','ধৈর্যশীল','Be patient while learning.'],['Achieve','অর্জন করা','You can achieve your goals.'],
-    ['Honest','সৎ','An honest person tells the truth.'],['Knowledge','জ্ঞান','Knowledge is valuable.'],
-    ['Creative','সৃজনশীল','She has a creative idea.'],['Support','সহায়তা করা','Friends support each other.']
+    ['Curious','কৌতূহলী','She is curious about the world.'],
+    ['Improve','উন্নতি করা','I want to improve my English.'],
+    ['Reliable','নির্ভরযোগ্য','Choose a reliable source.'],
+    ['Opportunity','সুযোগ','This is a great opportunity.'],
+    ['Courage','সাহস','Courage helps us face challenges.'],
+    ['Discover','আবিষ্কার করা','We discover something new every day.'],
+    ['Patient','ধৈর্যশীল','Be patient while learning.'],
+    ['Achieve','অর্জন করা','You can achieve your goals.'],
+    ['Honest','সৎ','An honest person tells the truth.'],
+    ['Knowledge','জ্ঞান','Knowledge is valuable.'],
+    ['Creative','সৃজনশীল','She has a creative idea.'],
+    ['Support','সহায়তা করা','Friends support each other.'],
+    ['Ability','ক্ষমতা','Everyone has a special ability.'],
+    ['Accept','গ্রহণ করা','Please accept my invitation.'],
+    ['Accurate','নির্ভুল','The answer is accurate.'],
+    ['Adventure','দুঃসাহসিক অভিযান','They went on an adventure.'],
+    ['Advice','পরামর্শ','My teacher gave me good advice.'],
+    ['Agree','একমত হওয়া','I agree with your idea.'],
+    ['Allow','অনুমতি দেওয়া','My parents allow me to study.'],
+    ['Ancient','প্রাচীন','We visited an ancient building.'],
+    ['Appear','দেখা দেওয়া','Stars appear at night.'],
+    ['Appreciate','প্রশংসা করা / মূল্যায়ন করা','I appreciate your help.'],
+    ['Arrange','সাজানো / ব্যবস্থা করা','Please arrange the books.'],
+    ['Attention','মনোযোগ','Pay attention in class.'],
+    ['Avoid','এড়িয়ে চলা','Avoid wasting your time.'],
+    ['Balance','ভারসাম্য','Keep a balance between study and rest.'],
+    ['Believe','বিশ্বাস করা','Believe in your ability.'],
+    ['Benefit','উপকার','Exercise has many benefits.'],
+    ['Brave','সাহসী','The brave girl helped others.'],
+    ['Calm','শান্ত','Stay calm during the exam.'],
+    ['Careful','সতর্ক','Be careful while crossing the road.'],
+    ['Challenge','চ্যালেঞ্জ','Every challenge teaches us something.'],
+    ['Change','পরিবর্তন','Small steps can bring change.'],
+    ['Choose','নির্বাচন করা','Choose the correct answer.'],
+    ['Communicate','যোগাযোগ করা','We communicate through language.'],
+    ['Compare','তুলনা করা','Compare the two pictures.'],
+    ['Complete','সম্পূর্ণ করা','Complete your homework today.'],
+    ['Concentrate','মনোযোগ দেওয়া','Concentrate on your lesson.'],
+    ['Confident','আত্মবিশ্বাসী','She feels confident before the test.'],
+    ['Consider','বিবেচনা করা','Consider all the options.'],
+    ['Continue','চালিয়ে যাওয়া','Continue learning every day.'],
+    ['Convenient','সুবিধাজনক','This time is convenient for me.'],
+    ['Create','তৈরি করা','They create useful apps.'],
+    ['Decide','সিদ্ধান্ত নেওয়া','I will decide tomorrow.'],
+    ['Decrease','কমে যাওয়া','The noise began to decrease.'],
+    ['Defend','রক্ষা করা','We should defend our rights.'],
+    ['Depend','নির্ভর করা','Success does not depend on luck alone.'],
+    ['Describe','বর্ণনা করা','Describe your favourite place.'],
+    ['Develop','উন্নয়ন করা','We want to develop new skills.'],
+    ['Different','ভিন্ন','We have different opinions.'],
+    ['Difficult','কঠিন','This question is difficult.'],
+    ['Effort','প্রচেষ্টা','Your effort will bring progress.'],
+    ['Encourage','উৎসাহিত করা','Teachers encourage students.'],
+    ['Energy','শক্তি','Food gives us energy.'],
+    ['Environment','পরিবেশ','We should protect the environment.'],
+    ['Especially','বিশেষ করে','I enjoy science, especially physics.'],
+    ['Essential','অপরিহার্য','Water is essential for life.'],
+    ['Excellent','চমৎকার','You did an excellent job.'],
+    ['Experience','অভিজ্ঞতা','Experience helps us learn.'],
+    ['Explain','ব্যাখ্যা করা','Can you explain this rule?'],
+    ['Explore','অনুসন্ধান করা','They explore new ideas.'],
+    ['Familiar','পরিচিত','This place looks familiar.'],
+    ['Famous','বিখ্যাত','The city is famous for its history.'],
+    ['Flexible','নমনীয়','A flexible plan can be useful.'],
+    ['Focus','মনোযোগ কেন্দ্রীভূত করা','Focus on your main goal.'],
+    ['Freedom','স্বাধীনতা','Freedom is important to everyone.'],
+    ['Friendly','বন্ধুসুলভ','Our neighbours are friendly.'],
+    ['Generous','উদার','A generous person likes to help.'],
+    ['Goal','লক্ষ্য','Set a clear goal for yourself.'],
+    ['Grateful','কৃতজ্ঞ','I am grateful for your support.'],
+    ['Growth','বৃদ্ধি','Reading supports personal growth.'],
+    ['Habit','অভ্যাস','Reading is a good habit.'],
+    ['Healthy','সুস্থ','A healthy routine is important.'],
+    ['Helpful','সহায়ক','This guide is helpful.'],
+    ['Imagine','কল্পনা করা','Imagine a better future.'],
+    ['Important','গুরুত্বপূর্ণ','English is an important skill.'],
+    ['Increase','বৃদ্ধি পাওয়া','Practice can increase your confidence.'],
+    ['Independent','স্বাধীন','She is an independent learner.'],
+    ['Industry','শিল্প','Technology changes the industry.'],
+    ['Inspire','অনুপ্রাণিত করা','Great stories inspire people.'],
+    ['Journey','যাত্রা','Learning is a lifelong journey.'],
+    ['Justice','ন্যায়বিচার','Everyone deserves justice.'],
+    ['Language','ভাষা','Language connects people.'],
+    ['Leader','নেতা','A good leader listens to others.'],
+    ['Learn','শেখা','We learn from our mistakes.'],
+    ['Limit','সীমা','Do not limit your imagination.'],
+    ['Manage','পরিচালনা করা','Manage your time wisely.'],
+    ['Meaning','অর্থ','What is the meaning of this word?'],
+    ['Method','পদ্ধতি','This method is easy to follow.'],
+    ['Motivate','অনুপ্রাণিত করা','Good results motivate students.'],
+    ['Natural','প্রাকৃতিক','The lake has natural beauty.'],
+    ['Necessary','প্রয়োজনীয়','Sleep is necessary for health.'],
+    ['Notice','লক্ষ্য করা','Did you notice the difference?'],
+    ['Patiently','ধৈর্যসহকারে','She waited patiently.'],
+    ['Perform','সম্পাদন করা','The team will perform well.'],
+    ['Possible','সম্ভব','Anything is possible with effort.'],
+    ['Practice','অনুশীলন করা','Practice English every day.'],
+    ['Prepare','প্রস্তুতি নেওয়া','Prepare well for the exam.'],
+    ['Prevent','প্রতিরোধ করা','Exercise can help prevent illness.'],
+    ['Progress','অগ্রগতি','You are making good progress.']
   ];
   let currentVocab = 0, quizIndex = 0, quizScore = 0;
   const dailyWordCard = document.getElementById('dailyWordCard');
@@ -2166,7 +2260,7 @@
     const area = document.getElementById('quizArea');
     if (quizIndex >= 5) { area.textContent = 'Quiz complete! Your score: ' + quizScore + ' / 5'; return; }
     const correct = vocab[(dayIndex+quizIndex)%vocab.length];
-    const wrongs = vocab.filter(v => v !== correct).slice((quizIndex*3)%7, (quizIndex*3)%7+3);
+    const wrongs = vocab.filter(v => v !== correct).sort(() => Math.random() - 0.5).slice(0, 3);
     const options = [correct,...wrongs].sort((a,b) => a[1].localeCompare(b[1]));
     area.innerHTML = '<strong>Q' + (quizIndex+1) + '/5: What does “' + correct[0] + '” mean?</strong><div class="quiz-options"></div>';
     const grid = area.querySelector('.quiz-options');
